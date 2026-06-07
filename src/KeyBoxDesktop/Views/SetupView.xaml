@@ -1,0 +1,96 @@
+<UserControl x:Class="KeyBoxDesktop.Views.SetupView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource BgBrush}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid MaxWidth="520" Margin="40">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <StackPanel Grid.Row="0" Margin="0,0,0,32">
+                <TextBlock Text="🔐" FontSize="48" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                <TextBlock Text="KeyBox Desktop" Style="{StaticResource H1}" HorizontalAlignment="Center"/>
+                <TextBlock Text="Buat Vault Baru" FontSize="16"
+                           Foreground="{StaticResource TextMutedBrush}"
+                           HorizontalAlignment="Center" Margin="0,4,0,0"/>
+            </StackPanel>
+
+            <!-- Form Card -->
+            <Border Grid.Row="1" Style="{StaticResource Card}">
+                <StackPanel>
+
+                    <!-- Vault Location -->
+                    <TextBlock Text="Lokasi Vault" Style="{StaticResource Label}"/>
+                    <Grid Margin="0,0,0,16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox Grid.Column="0" Text="{Binding VaultPath, UpdateSourceTrigger=PropertyChanged}"
+                                 Margin="0,0,8,0" IsReadOnly="True"/>
+                        <Button Grid.Column="1" Content="Pilih..."
+                                Style="{StaticResource SecondaryButton}"
+                                Command="{Binding BrowseVaultPathCommand}"/>
+                    </Grid>
+
+                    <!-- USB Drive -->
+                    <TextBlock Text="USB Drive" Style="{StaticResource Label}"/>
+                    <Grid Margin="0,0,0,16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <ComboBox Grid.Column="0"
+                                  ItemsSource="{Binding AvailableDrives}"
+                                  SelectedItem="{Binding SelectedDrive}"
+                                  Margin="0,0,8,0"/>
+                        <Button Grid.Column="1" Content="Refresh"
+                                Style="{StaticResource SecondaryButton}"
+                                Command="{Binding RefreshDrivesCommand}"/>
+                    </Grid>
+                    <TextBlock Text="Tidak ada USB drive terdeteksi."
+                               Foreground="{StaticResource WarnBrush}" FontSize="12"
+                               Margin="0,-12,0,16"
+                               Visibility="{Binding AvailableDrives.Count,
+                                   Converter={StaticResource CountToVisibilityConverter}, ConverterParameter=hide}"/>
+
+                    <!-- PIN -->
+                    <TextBlock Text="PIN / Passphrase (min. 6 karakter)" Style="{StaticResource Label}"/>
+                    <PasswordBox x:Name="PinBox" Margin="0,0,0,16"/>
+
+                    <TextBlock Text="Konfirmasi PIN" Style="{StaticResource Label}"/>
+                    <PasswordBox x:Name="ConfirmPinBox" Margin="0,0,0,24"/>
+
+                    <!-- Warning -->
+                    <Border Background="#FFF7ED" BorderBrush="#FED7AA" BorderThickness="1"
+                            CornerRadius="6" Padding="12" Margin="0,0,0,20">
+                        <TextBlock TextWrapping="Wrap" FontSize="12"
+                                   Foreground="#9A3412">
+                            ⚠️ Simpan USB key dan backup vault dengan aman. Jika vault, USB key, atau PIN hilang, data tidak dapat dipulihkan.
+                        </TextBlock>
+                    </Border>
+
+                    <!-- Status -->
+                    <TextBlock Text="{Binding StatusMessage}"
+                               Style="{StaticResource ErrorMessage}"
+                               Visibility="{Binding IsError, Converter={StaticResource BoolToVisibilityConverter}}"
+                               Margin="0,0,0,8"/>
+                    <TextBlock Text="{Binding StatusMessage}"
+                               Style="{StaticResource SuccessMessage}"
+                               Visibility="{Binding IsError, Converter={StaticResource BoolToInverseVisibilityConverter}}"
+                               Margin="0,0,0,8"/>
+
+                    <!-- Action -->
+                    <Button Content="Buat Vault Baru"
+                            Style="{StaticResource PrimaryButton}"
+                            Command="{Binding SetupCommand}"
+                            IsEnabled="{Binding IsBusy, Converter={StaticResource BoolInvertConverter}}"
+                            HorizontalAlignment="Stretch"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

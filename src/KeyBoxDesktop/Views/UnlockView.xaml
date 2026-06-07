@@ -1,0 +1,89 @@
+<UserControl x:Class="KeyBoxDesktop.Views.UnlockView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource BgBrush}">
+    <Grid MaxWidth="480" Margin="40"
+          HorizontalAlignment="Center" VerticalAlignment="Center">
+
+        <!-- Header -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,32">
+            <TextBlock Text="🔐" FontSize="48" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+            <TextBlock Text="KeyBox Desktop" Style="{StaticResource H1}" HorizontalAlignment="Center"/>
+            <TextBlock Text="Buka Vault" FontSize="16"
+                       Foreground="{StaticResource TextMutedBrush}"
+                       HorizontalAlignment="Center" Margin="0,4,0,0"/>
+        </StackPanel>
+
+        <!-- Form Card -->
+        <Border Grid.Row="1" Style="{StaticResource Card}">
+            <StackPanel>
+
+                <!-- Vault File -->
+                <TextBlock Text="File Vault (.kbx)" Style="{StaticResource Label}"/>
+                <Grid Margin="0,0,0,16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox Grid.Column="0" Text="{Binding VaultPath, UpdateSourceTrigger=PropertyChanged}"
+                             IsReadOnly="True" Margin="0,0,8,0"/>
+                    <Button Grid.Column="1" Content="Pilih..."
+                            Style="{StaticResource SecondaryButton}"
+                            Command="{Binding BrowseVaultCommand}"/>
+                </Grid>
+
+                <!-- USB Status -->
+                <Border Background="#F0FDF4" BorderBrush="#BBF7D0" BorderThickness="1"
+                        CornerRadius="6" Padding="10,8" Margin="0,0,0,16"
+                        Visibility="{Binding UsbFound, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="✅ " FontSize="13"/>
+                        <TextBlock Text="{Binding UsbStatus}" FontSize="13" Foreground="#166534"/>
+                    </StackPanel>
+                </Border>
+                <Border Background="#FFF7ED" BorderBrush="#FED7AA" BorderThickness="1"
+                        CornerRadius="6" Padding="10,8" Margin="0,0,0,16"
+                        Visibility="{Binding UsbFound, Converter={StaticResource BoolToInverseVisibilityConverter}}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                            <TextBlock Text="⚠️ " FontSize="13"/>
+                            <TextBlock Text="{Binding UsbStatus}" FontSize="13" Foreground="#9A3412"/>
+                        </StackPanel>
+                        <Button Content="Deteksi Ulang USB"
+                                Style="{StaticResource SecondaryButton}"
+                                Command="{Binding DetectUsbCommand}"
+                                HorizontalAlignment="Left"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- PIN -->
+                <TextBlock Text="PIN / Passphrase" Style="{StaticResource Label}"/>
+                <PasswordBox x:Name="PinBox" Margin="0,0,0,24"/>
+
+                <!-- Status -->
+                <TextBlock Text="{Binding StatusMessage}"
+                           Style="{StaticResource ErrorMessage}"
+                           Visibility="{Binding IsError, Converter={StaticResource BoolToVisibilityConverter}}"
+                           Margin="0,0,0,8"/>
+
+                <!-- Actions -->
+                <Button Content="Buka Vault"
+                        Style="{StaticResource PrimaryButton}"
+                        Command="{Binding UnlockCommand}"
+                        HorizontalAlignment="Stretch"
+                        Margin="0,0,0,8"/>
+
+                <Button Content="Buat Vault Baru"
+                        Style="{StaticResource SecondaryButton}"
+                        Command="{Binding GoSetupCommand}"
+                        HorizontalAlignment="Stretch"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

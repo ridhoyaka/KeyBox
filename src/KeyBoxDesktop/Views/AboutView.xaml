@@ -1,0 +1,77 @@
+<UserControl x:Class="KeyBoxDesktop.Views.AboutView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource BgBrush}">
+    <Grid HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="520">
+        <Border Style="{StaticResource Card}">
+            <StackPanel>
+                <TextBlock Text="🔐" FontSize="56" HorizontalAlignment="Center" Margin="0,0,0,12"/>
+                <TextBlock Text="KeyBox Desktop" Style="{StaticResource H1}"
+                           HorizontalAlignment="Center" Margin="0,0,0,4"/>
+                <TextBlock Text="Versi 1.0.0" FontSize="13"
+                           Foreground="{StaticResource TextMutedBrush}"
+                           HorizontalAlignment="Center" Margin="0,0,0,24"/>
+
+                <Separator Margin="0,0,0,20"/>
+
+                <Grid Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="160"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Algoritma Enkripsi"
+                               Style="{StaticResource Label}" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="1" Text="AES-256-GCM"
+                               FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                </Grid>
+                <Grid Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="160"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="KDF"
+                               Style="{StaticResource Label}" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="1" Text="PBKDF2-SHA256 (200.000 iterasi)"
+                               Foreground="{StaticResource TextPrimaryBrush}"/>
+                </Grid>
+                <Grid Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="160"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="KEK Derivation"
+                               Style="{StaticResource Label}" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="1" Text="HKDF-SHA256 (USB Secret + PIN Key)"
+                               Foreground="{StaticResource TextPrimaryBrush}"/>
+                </Grid>
+                <Grid Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="160"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Autentikasi"
+                               Style="{StaticResource Label}" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="1" Text="USB Key + PIN Lokal"
+                               Foreground="{StaticResource TextPrimaryBrush}"/>
+                </Grid>
+                <Grid Margin="0,0,0,24">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="160"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Penyimpanan"
+                               Style="{StaticResource Label}" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="1" Text="Local encrypted vault (.kbx)"
+                               Foreground="{StaticResource TextPrimaryBrush}"/>
+                </Grid>
+
+                <Border Background="#FFF7ED" BorderBrush="#FED7AA" BorderThickness="1"
+                        CornerRadius="6" Padding="12">
+                    <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="#9A3412">
+                        ⚠️ Peringatan: Jika USB key dan backup vault hilang, data tidak dapat dipulihkan. Simpan backup secara berkala.
+                    </TextBlock>
+                </Border>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

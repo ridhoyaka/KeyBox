@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>KeyBoxDesktop</RootNamespace>
+    <AssemblyName>KeyBoxDesktop</AssemblyName>
+    <ApplicationIcon>Resources\Icons\app.ico</ApplicationIcon>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PublishSingleFile>true</PublishSingleFile>
+    <Version>1.0.0</Version>
+    <Company>KeyBox</Company>
+    <Product>KeyBox Desktop</Product>
+    <Description>Secure vault for product keys, licenses, and technical secrets</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="System.IO"/>
+    <None Update="Resources\Icons\app.ico">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <Resource Include="Resources\Icons\app.ico"/>
+  </ItemGroup>
+
+</Project>

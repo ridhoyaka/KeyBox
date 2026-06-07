@@ -1,0 +1,92 @@
+<UserControl x:Class="KeyBoxDesktop.Views.EntryEditorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource BgBrush}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="32">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <Grid Grid.Row="0" Margin="0,0,0,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Button Grid.Column="0" Content="← Batal"
+                        Style="{StaticResource GhostButton}"
+                        Command="{Binding CancelCommand}" Margin="0,0,16,0"/>
+                <TextBlock Grid.Column="1" Text="{Binding WindowTitle}"
+                           Style="{StaticResource H2}" VerticalAlignment="Center"/>
+            </Grid>
+
+            <!-- Form Card -->
+            <Border Grid.Row="1" Style="{StaticResource Card}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Left Column -->
+                    <StackPanel Grid.Column="0" Margin="0,0,24,0">
+                        <TextBlock Text="Judul *" Style="{StaticResource Label}"/>
+                        <TextBox Text="{Binding Title, UpdateSourceTrigger=PropertyChanged}"
+                                 Margin="0,0,0,16"/>
+
+                        <TextBlock Text="Kategori *" Style="{StaticResource Label}"/>
+                        <ComboBox ItemsSource="{Binding CategoryOptions}"
+                                  SelectedItem="{Binding Category}"
+                                  IsEditable="True"
+                                  Margin="0,0,0,16"/>
+
+                        <TextBlock Text="Tipe Secret *" Style="{StaticResource Label}"/>
+                        <ComboBox ItemsSource="{Binding SecretTypeOptions}"
+                                  SelectedItem="{Binding SecretType}"
+                                  Margin="0,0,0,16"/>
+
+                        <TextBlock Text="Username / Email" Style="{StaticResource Label}"/>
+                        <TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}"
+                                 Margin="0,0,0,16"/>
+
+                        <TextBlock Text="Secret *" Style="{StaticResource Label}"/>
+                        <TextBox Text="{Binding Secret, UpdateSourceTrigger=PropertyChanged}"
+                                 FontFamily="Consolas,Courier New"
+                                 Margin="0,0,0,16"/>
+                    </StackPanel>
+
+                    <!-- Right Column -->
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Text="Aplikasi / URL" Style="{StaticResource Label}"/>
+                        <TextBox Text="{Binding UrlOrApp, UpdateSourceTrigger=PropertyChanged}"
+                                 Margin="0,0,0,16"/>
+
+                        <TextBlock Text="Catatan" Style="{StaticResource Label}"/>
+                        <TextBox Text="{Binding Notes, UpdateSourceTrigger=PropertyChanged}"
+                                 AcceptsReturn="True" TextWrapping="Wrap"
+                                 Height="100" VerticalScrollBarVisibility="Auto"
+                                 Margin="0,0,0,16"/>
+
+                        <TextBlock Text="Tag (pisahkan dengan koma)" Style="{StaticResource Label}"/>
+                        <TextBox Text="{Binding TagsText, UpdateSourceTrigger=PropertyChanged}"
+                                 Margin="0,0,0,24"/>
+
+                        <!-- Status -->
+                        <TextBlock Text="{Binding StatusMessage}"
+                                   Style="{StaticResource ErrorMessage}"
+                                   Visibility="{Binding IsError, Converter={StaticResource BoolToVisibilityConverter}}"
+                                   Margin="0,0,0,8"/>
+
+                        <!-- Save -->
+                        <Button Content="💾 Simpan"
+                                Style="{StaticResource PrimaryButton}"
+                                Command="{Binding SaveCommand}"
+                                HorizontalAlignment="Stretch"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

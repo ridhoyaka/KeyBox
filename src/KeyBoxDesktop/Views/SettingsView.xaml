@@ -1,0 +1,140 @@
+<UserControl x:Class="KeyBoxDesktop.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource BgBrush}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="32" MaxWidth="700">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <Grid Grid.Row="0" Margin="0,0,0,24">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Button Grid.Column="0" Content="← Kembali"
+                        Style="{StaticResource GhostButton}"
+                        Command="{Binding BackCommand}" Margin="0,0,16,0"/>
+                <TextBlock Grid.Column="1" Text="Pengaturan"
+                           Style="{StaticResource H2}" VerticalAlignment="Center"/>
+            </Grid>
+
+            <!-- General Settings -->
+            <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="Umum" Style="{StaticResource H2}" Margin="0,0,0,16"/>
+
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="100"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="Auto-lock setelah (menit)"
+                                   VerticalAlignment="Center"/>
+                        <TextBox Grid.Column="1"
+                                 Text="{Binding AutoLockMinutes, UpdateSourceTrigger=PropertyChanged}"/>
+                    </Grid>
+
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="100"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="Bersihkan clipboard setelah (detik)"
+                                   VerticalAlignment="Center"/>
+                        <TextBox Grid.Column="1"
+                                 Text="{Binding ClipboardClearSeconds, UpdateSourceTrigger=PropertyChanged}"/>
+                    </Grid>
+
+                    <Grid Margin="0,0,0,16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="Sembunyikan secret secara default"
+                                   VerticalAlignment="Center"/>
+                        <CheckBox Grid.Column="1"
+                                  IsChecked="{Binding MaskSecretsByDefault}"/>
+                    </Grid>
+
+                    <Button Content="Simpan Pengaturan"
+                            Style="{StaticResource PrimaryButton}"
+                            Command="{Binding SaveSettingsCommand}"
+                            HorizontalAlignment="Left"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Security -->
+            <Border Grid.Row="2" Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="Keamanan" Style="{StaticResource H2}" Margin="0,0,0,16"/>
+
+                    <!-- Change PIN -->
+                    <TextBlock Text="Ubah PIN" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                    <TextBlock Text="PIN Baru" Style="{StaticResource Label}"/>
+                    <PasswordBox x:Name="NewPinBox" Margin="0,0,0,8"/>
+                    <TextBlock Text="Konfirmasi PIN Baru" Style="{StaticResource Label}"/>
+                    <PasswordBox x:Name="ConfirmNewPinBox" Margin="0,0,0,12"/>
+                    <Button Content="Ubah PIN"
+                            Style="{StaticResource SecondaryButton}"
+                            Command="{Binding ChangePinCommand}"
+                            HorizontalAlignment="Left" Margin="0,0,0,20"/>
+
+                    <!-- USB -->
+                    <TextBlock Text="USB Key" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <ComboBox Grid.Column="0"
+                                  ItemsSource="{Binding AvailableUsbDrives}"
+                                  SelectedItem="{Binding SelectedDrive}"
+                                  Margin="0,0,8,0"/>
+                        <Button Grid.Column="1" Content="Refresh"
+                                Style="{StaticResource SecondaryButton}"
+                                Command="{Binding RefreshDrivesCommand}"/>
+                    </Grid>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                        <Button Content="Daftarkan USB Baru"
+                                Style="{StaticResource SecondaryButton}"
+                                Command="{Binding RegisterNewUsbCommand}"
+                                Margin="0,0,8,0"/>
+                        <Button Content="Salin USB Key ke Drive Ini"
+                                Style="{StaticResource GhostButton}"
+                                Command="{Binding CopyUsbKeyCommand}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Backup/Restore -->
+            <Border Grid.Row="3" Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="Backup &amp; Restore" Style="{StaticResource H2}" Margin="0,0,0,16"/>
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="💾 Cadangkan Vault"
+                                Style="{StaticResource PrimaryButton}"
+                                Command="{Binding BackupVaultCommand}"
+                                Margin="0,0,8,0"/>
+                        <Button Content="📂 Pulihkan Vault"
+                                Style="{StaticResource SecondaryButton}"
+                                Command="{Binding RestoreVaultCommand}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Status -->
+            <TextBlock Grid.Row="4"
+                       Text="{Binding StatusMessage}"
+                       Foreground="{Binding IsError, Converter={StaticResource BoolToColorConverter}}"
+                       FontSize="13" TextWrapping="Wrap"
+                       Visibility="{Binding StatusMessage, Converter={StaticResource StringToVisibilityConverter}}"/>
+        </Grid>
+    </ScrollViewer>
+</UserControl>
